@@ -1,0 +1,37 @@
+# lx-doc 后端外部配置样例
+# 放置：/home/ap/yun/lx-doc-app/config/application-prod.yml
+# 权限：640 root:root（含明文口令，不要进版本库）
+# 启动参数：--spring.profiles.active=prod --spring.config.location=classpath:/,/home/ap/yun/lx-doc-app/config/
+
+spring:
+  datasource:
+    druid:
+      # 单机：127.0.0.1；容器：服务名 mysql
+      url: jdbc:mysql://127.0.0.1:3306/lx_doc?useUnicode=true&characterEncoding=utf8&autoReconnect=true&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true&zeroDateTimeBehavior=convertToNull&serverTimezone=Asia/Shanghai
+      username: lxdoc
+      password: ChangeMe_2026
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+lx:
+  doc:
+    fileUpload:
+      type: local
+      path: /home/ap/yun/lx-doc-app/data/attachment
+    docStorage:
+      type: local
+      path: /home/ap/yun/lx-doc-app/data/doc
+    # 使用对象存储时改为 oss/minio，并配置 endpoint/bucket/ak/sk
+    # type: minio
+
+log:
+  home: /home/ap/yun/lx-doc-app/logs
+
+loglevel: INFO

@@ -1,0 +1,17 @@
+# 配置与数据不进版本库
+deploy/docker/.env
+deploy/docker/config/application-prod.yml
+deploy/docker/lx-doc.jar
+deploy/docker/mysql-data/
+deploy/docker/data/
+deploy/docker/logs/
+deploy/docker/web-dist/
+deploy/docker/sql/
+
+# 通用
+*.jar
+*.log
+*.bak
+*.tar.gz
+.DS_Store
+node_modules/

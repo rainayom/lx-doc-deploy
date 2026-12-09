@@ -1,0 +1,18 @@
+[Unit]
+Description=lx-doc personal cloud document
+After=network.target mysqld.service
+Wants=mysqld.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ap/yun/lx-doc-app
+# 等 MySQL 就绪，避免应用先起连不上库被反复重启
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 60); do mysqladmin ping -h127.0.0.1 --silent 2>/dev/null && exit 0; sleep 2; done; echo "MySQL 等待超时"; exit 1'
+ExecStart=/usr/bin/java -server -Xms512m -Xmx1024m -jar /home/ap/yun/lx-doc-app/lx-doc.jar --spring.profiles.active=prod --spring.config.location=classpath:/,/home/ap/yun/lx-doc-app/config/
+Restart=always
+RestartSec=10
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
